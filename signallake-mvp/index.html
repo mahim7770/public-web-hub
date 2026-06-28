@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SignalLake MVP | Dataset Trust Console</title>
+    <meta name="description" content="SignalLake MVP demo for defining dataset contracts, trust scoring, incident triage, and AI readiness checks.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../signallake-site/index.html">SignalLake</a>
+      <nav aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="../data-reliability-command-center/index.html">Proof Project</a>
+        <a href="README.md">MVP Notes</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">MVP demo</p>
+        <h1 id="page-title">Dataset Trust Console</h1>
+        <p class="lede">Define reliability contracts, score dataset trust, triage incidents, and decide whether a dataset is safe for analytics or AI workflows.</p>
+      </section>
+
+      <section class="workspace" aria-label="SignalLake MVP workspace">
+        <aside class="dataset-panel" aria-label="Dataset inventory">
+          <div class="panel-heading">
+            <p class="eyebrow">Critical datasets</p>
+            <strong id="dataset-count">4 monitored</strong>
+          </div>
+          <div class="dataset-list" id="dataset-list"></div>
+        </aside>
+
+        <section class="control-panel" aria-label="Selected dataset controls">
+          <div class="dataset-header">
+            <div>
+              <p class="eyebrow" id="dataset-domain">Finance operations</p>
+              <h2 id="dataset-name">Payments Fact Hourly</h2>
+              <p id="dataset-purpose">Hourly payment authorization and settlement metrics used by finance, risk, and executive dashboards.</p>
+            </div>
+            <div class="score-lockup">
+              <span id="trust-score">71</span>
+              <small>trust score</small>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <label>
+              Freshness SLA
+              <select id="freshness-control">
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="120">2 hours</option>
+              </select>
+            </label>
+            <label>
+              Volume tolerance
+              <input id="volume-control" type="range" min="5" max="35" step="5" value="15">
+              <span id="volume-label">15%</span>
+            </label>
+            <label>
+              Schema strictness
+              <select id="schema-control">
+                <option value="strict">Strict</option>
+                <option value="standard">Standard</option>
+                <option value="relaxed">Relaxed</option>
+              </select>
+            </label>
+            <label>
+              AI usage
+              <select id="ai-control">
+                <option value="blocked">Block if incident exists</option>
+                <option value="review">Require owner review</option>
+                <option value="allowed">Allow with warning</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button id="run-scan" type="button">Run Trust Scan</button>
+            <button id="owner-review" type="button">Prepare Owner Review</button>
+            <button id="reset-contract" type="button">Reset Contract</button>
+          </div>
+
+          <section class="results-band" aria-label="Current trust results">
+            <article>
+              <span>Freshness</span>
+              <strong id="freshness-result">Failing</strong>
+              <p id="freshness-detail">Last successful load is 48 minutes old against a 30 minute SLA.</p>
+            </article>
+            <article>
+              <span>Quality</span>
+              <strong id="quality-result">At risk</strong>
+              <p id="quality-detail">Duplicate transaction keys are above the current uniqueness contract.</p>
+            </article>
+            <article>
+              <span>AI readiness</span>
+              <strong id="ai-result">Blocked</strong>
+              <p id="ai-detail">Dataset should not feed AI workflows until the active incident is reviewed.</p>
+            </article>
+          </section>
+        </section>
+
+        <aside class="insight-panel" aria-label="Incident and brief panel">
+          <section class="incident-box">
+            <p class="eyebrow">Active incident</p>
+            <h2 id="incident-title">Payment totals delayed</h2>
+            <p id="incident-copy">Downstream dashboards may undercount settlement totals for the last two refresh windows.</p>
+            <dl>
+              <div>
+                <dt>Severity</dt>
+                <dd id="severity">Critical</dd>
+              </div>
+              <div>
+                <dt>Owner</dt>
+                <dd id="owner">Finance Data Platform</dd>
+              </div>
+              <div>
+                <dt>ETA</dt>
+                <dd id="eta">42 minutes</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="brief-box">
+            <p class="eyebrow">Share brief</p>
+            <textarea id="brief" readonly rows="9"></textarea>
+            <button id="copy-brief" type="button">Copy Brief</button>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
