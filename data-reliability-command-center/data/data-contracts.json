@@ -1,0 +1,54 @@
+{
+  "contracts": [
+    {
+      "dataset": "customer_360_gold",
+      "criticality": "tier_1",
+      "owner": "Data Platform",
+      "freshnessMinutes": 90,
+      "minimumReliabilityScore": 95,
+      "requiredColumns": ["customer_id", "account_status", "segment", "lifetime_value", "updated_at"],
+      "uniqueKey": "customer_id",
+      "reconciliationTolerancePct": 0.5
+    },
+    {
+      "dataset": "payments_fact_hourly",
+      "criticality": "tier_1",
+      "owner": "FinTech Data",
+      "freshnessMinutes": 60,
+      "minimumReliabilityScore": 94,
+      "requiredColumns": ["payment_id", "customer_id", "amount", "currency", "payment_ts", "status"],
+      "uniqueKey": "payment_id",
+      "reconciliationTolerancePct": 0.25
+    },
+    {
+      "dataset": "claims_daily_mart",
+      "criticality": "tier_2",
+      "owner": "Regulated Data",
+      "freshnessMinutes": 360,
+      "minimumReliabilityScore": 90,
+      "requiredColumns": ["claim_id", "member_id", "claim_status", "service_date", "paid_amount"],
+      "uniqueKey": "claim_id",
+      "reconciliationTolerancePct": 1
+    },
+    {
+      "dataset": "product_usage_events",
+      "criticality": "tier_1",
+      "owner": "Streaming Data",
+      "freshnessMinutes": 30,
+      "minimumReliabilityScore": 92,
+      "requiredColumns": ["event_id", "user_id", "event_name", "event_ts", "source_system"],
+      "uniqueKey": "event_id",
+      "reconciliationTolerancePct": 0.75
+    },
+    {
+      "dataset": "ai_feature_store_daily",
+      "criticality": "tier_2",
+      "owner": "ML Enablement",
+      "freshnessMinutes": 240,
+      "minimumReliabilityScore": 90,
+      "requiredColumns": ["entity_id", "feature_set", "feature_value", "feature_ts", "training_date"],
+      "uniqueKey": "entity_id",
+      "reconciliationTolerancePct": 1
+    }
+  ]
+}

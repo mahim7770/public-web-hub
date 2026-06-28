@@ -1,0 +1,118 @@
+{
+  "latestRun": "2026-06-27T22:35:00-04:00",
+  "datasets": [
+    {
+      "name": "customer_360_gold",
+      "domain": "Customer Analytics",
+      "owner": "Data Platform",
+      "lastRun": "2026-06-27T21:58:00-04:00",
+      "health": "healthy",
+      "reliabilityScore": 98,
+      "checks": {
+        "Freshness": { "value": "37m", "status": "pass" },
+        "Volume": { "value": "+1.8%", "status": "pass" },
+        "Schema": { "value": "stable", "status": "pass" },
+        "Uniqueness": { "value": "0 dupes", "status": "pass" },
+        "Recon": { "value": "99.99%", "status": "pass" }
+      }
+    },
+    {
+      "name": "payments_fact_hourly",
+      "domain": "Revenue Operations",
+      "owner": "FinTech Data",
+      "lastRun": "2026-06-27T20:42:00-04:00",
+      "health": "critical",
+      "reliabilityScore": 71,
+      "checks": {
+        "Freshness": { "value": "113m", "status": "fail" },
+        "Volume": { "value": "-14.2%", "status": "fail" },
+        "Schema": { "value": "stable", "status": "pass" },
+        "Uniqueness": { "value": "12 dupes", "status": "warn" },
+        "Recon": { "value": "96.10%", "status": "fail" }
+      }
+    },
+    {
+      "name": "claims_daily_mart",
+      "domain": "Healthcare Analytics",
+      "owner": "Regulated Data",
+      "lastRun": "2026-06-27T18:12:00-04:00",
+      "health": "warning",
+      "reliabilityScore": 86,
+      "checks": {
+        "Freshness": { "value": "4h 23m", "status": "warn" },
+        "Volume": { "value": "+6.4%", "status": "pass" },
+        "Schema": { "value": "stable", "status": "pass" },
+        "Uniqueness": { "value": "0 dupes", "status": "pass" },
+        "Recon": { "value": "98.80%", "status": "warn" }
+      }
+    },
+    {
+      "name": "product_usage_events",
+      "domain": "Product Analytics",
+      "owner": "Streaming Data",
+      "lastRun": "2026-06-27T22:28:00-04:00",
+      "health": "healthy",
+      "reliabilityScore": 95,
+      "checks": {
+        "Freshness": { "value": "7m", "status": "pass" },
+        "Volume": { "value": "+0.9%", "status": "pass" },
+        "Schema": { "value": "stable", "status": "pass" },
+        "Uniqueness": { "value": "0.01%", "status": "pass" },
+        "Recon": { "value": "99.70%", "status": "pass" }
+      }
+    },
+    {
+      "name": "ai_feature_store_daily",
+      "domain": "AI Platform",
+      "owner": "ML Enablement",
+      "lastRun": "2026-06-27T19:09:00-04:00",
+      "health": "warning",
+      "reliabilityScore": 88,
+      "checks": {
+        "Freshness": { "value": "3h 26m", "status": "warn" },
+        "Volume": { "value": "-2.1%", "status": "pass" },
+        "Schema": { "value": "stable", "status": "pass" },
+        "Uniqueness": { "value": "0 dupes", "status": "pass" },
+        "Recon": { "value": "98.95%", "status": "warn" }
+      }
+    }
+  ],
+  "incidents": [
+    {
+      "title": "Payment reconciliation below tolerance",
+      "dataset": "payments_fact_hourly",
+      "severity": "high",
+      "owner": "FinTech Data",
+      "status": "Mitigating",
+      "opened": "22:01",
+      "eta": "45m"
+    },
+    {
+      "title": "Claims mart delayed by upstream extract",
+      "dataset": "claims_daily_mart",
+      "severity": "medium",
+      "owner": "Regulated Data",
+      "status": "Watching",
+      "opened": "19:14",
+      "eta": "Next run"
+    },
+    {
+      "title": "Feature store training slice late",
+      "dataset": "ai_feature_store_daily",
+      "severity": "medium",
+      "owner": "ML Enablement",
+      "status": "Assigned",
+      "opened": "20:05",
+      "eta": "90m"
+    }
+  ],
+  "trend": [
+    { "day": "Fri", "score": 91 },
+    { "day": "Sat", "score": 94 },
+    { "day": "Sun", "score": 96 },
+    { "day": "Mon", "score": 93 },
+    { "day": "Tue", "score": 95 },
+    { "day": "Wed", "score": 97 },
+    { "day": "Thu", "score": 88 }
+  ]
+}

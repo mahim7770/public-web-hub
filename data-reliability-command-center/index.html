@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Reliability Command Center</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Portfolio proof project</p>
+          <h1>Data Reliability Command Center</h1>
+          <p class="lede">A production-shaped dashboard for data contracts, SLA health, quality checks, and incident response across critical cloud data assets.</p>
+        </div>
+        <div class="hero-panel">
+          <span class="status-dot"></span>
+          <div>
+            <strong id="platformStatus">Loading platform status</strong>
+            <p id="lastRun">Preparing latest reliability run</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Reliability summary">
+        <article class="metric-card">
+          <span>Reliability Score</span>
+          <strong id="score">--</strong>
+          <p>Weighted health across freshness, volume, schema, uniqueness, and reconciliation.</p>
+        </article>
+        <article class="metric-card">
+          <span>Datasets Monitored</span>
+          <strong id="datasetCount">--</strong>
+          <p>Business-critical warehouse and lakehouse assets under contract.</p>
+        </article>
+        <article class="metric-card">
+          <span>Open Incidents</span>
+          <strong id="incidentCount">--</strong>
+          <p>Active reliability issues with owners, severity, and remediation status.</p>
+        </article>
+        <article class="metric-card">
+          <span>SLA Breaches</span>
+          <strong id="breachCount">--</strong>
+          <p>Datasets currently outside their freshness or quality thresholds.</p>
+        </article>
+      </section>
+
+      <section class="layout">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Dataset scorecards</p>
+              <h2>Critical Data Assets</h2>
+            </div>
+            <label class="filter">
+              <span>View</span>
+              <select id="healthFilter">
+                <option value="all">All</option>
+                <option value="healthy">Healthy</option>
+                <option value="warning">Warning</option>
+                <option value="critical">Critical</option>
+              </select>
+            </label>
+          </div>
+          <div id="datasetList" class="dataset-list"></div>
+        </section>
+
+        <aside class="panel">
+          <p class="eyebrow">Incident workflow</p>
+          <h2>Active Reliability Queue</h2>
+          <div id="incidentList" class="incident-list"></div>
+        </aside>
+      </section>
+
+      <section class="layout bottom-layout">
+        <section class="panel">
+          <p class="eyebrow">SLA trend</p>
+          <h2>Seven-Day Reliability</h2>
+          <div id="trendChart" class="trend-chart" aria-label="Seven day reliability trend"></div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">Operating model</p>
+          <h2>Reliability Control Loop</h2>
+          <ol class="control-loop">
+            <li><strong>Contract</strong><span>Define business expectations for each dataset.</span></li>
+            <li><strong>Validate</strong><span>Run freshness, schema, volume, uniqueness, and reconciliation checks.</span></li>
+            <li><strong>Escalate</strong><span>Route incidents by severity, owner, SLA, and affected consumers.</span></li>
+            <li><strong>Prevent</strong><span>Convert incidents into runbook improvements and stronger contracts.</span></li>
+          </ol>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
